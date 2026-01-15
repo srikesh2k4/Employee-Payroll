@@ -1,0 +1,98 @@
+.employee-row{
+  width: 100%;
+    font-family: "Open Sans";
+    user-select: none;
+    background-color: white;
+    margin: 0;
+    border: none;
+    border-bottom: 1px solid gray;
+
+  .employee-image{
+    height: 2rem;
+    width: 2rem;
+    border-radius: 50%;
+    object-fit: cover;
+
+    @media screen and (max-width: 768px) {
+      height: 1.5rem;
+      width: 1.5rem;
+    }
+  }
+  .edit-icon{
+    height: 2rem;
+    width: 2rem;
+    margin: 0.2rem;
+    padding: 0.4rem;
+
+    @media screen and (max-width: 768px) {
+      height: 1.5rem;
+      width: 1.5rem;
+      padding: 0.3rem;
+      margin: 0.1rem;
+    }
+
+    &:hover{
+      cursor: pointer;
+      transform: scale(1.1);
+    }
+  }
+    .delete-icon{
+    height: 2rem;
+    width: 2rem;
+    margin: 0.2rem;
+
+    @media screen and (max-width: 768px) {
+      height: 1.5rem;
+      width: 1.5rem;
+      margin: 0.1rem;
+    }
+
+    &:hover{
+      cursor: pointer;
+      transform: scale(1.1);
+    }
+  }
+  th{
+    text-align:center;
+    font-weight: 400;
+    font-size: 0.6rem;
+    margin: 0;
+    gap: 0;
+    padding: 0.5rem 0.2rem;
+
+    @media screen and (max-width: 768px) {
+      font-size: 0.55rem;
+      padding: 0.3rem 0.1rem;
+    }
+  }
+  .department-cell{
+    .department-box{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.1rem;
+
+      div{
+        padding: 0.1rem 0.2rem;
+        margin: 0.1rem;
+        border-radius: 1rem;
+        background-color: rgb(255, 255, 106);
+        border: 0.01rem solid black;
+
+        @media screen and (max-width: 768px) {
+          padding: 0.05rem 0.15rem;
+          margin: 0.05rem;
+        }
+
+      p{
+        font-size: 0.5rem;
+
+        @media screen and (max-width: 768px) {
+          font-size: 0.45rem;
+        }
+      }
+      }
+    }
+  }
+}
