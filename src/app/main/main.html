@@ -1,30 +1,53 @@
-<div class="table-div">
-<table class="employee-table-main">
-  <tr class="header-row">
-    <th></th>
-    <th>Name</th>
-    <th>Gender</th>
-    <th>Department</th>
-    <th>Salary</th>
-    <th>Start Date</th>
-    <th>Actions</th>
-  </tr>
-  <div class="employee-list-div">
-<app-employee-list-template></app-employee-list-template>
-<app-employee-list-template></app-employee-list-template>
-<app-employee-list-template></app-employee-list-template>
-<app-employee-list-template></app-employee-list-template>
-<app-employee-list-template></app-employee-list-template>
-<app-employee-list-template></app-employee-list-template>
-<app-employee-list-template></app-employee-list-template>
-<app-employee-list-template></app-employee-list-template>
-<app-employee-list-template></app-employee-list-template>
-<app-employee-list-template></app-employee-list-template>
-<app-employee-list-template></app-employee-list-template>
-<app-employee-list-template></app-employee-list-template>
-<app-employee-list-template></app-employee-list-template>
-<app-employee-list-template></app-employee-list-template>
-<app-employee-list-template></app-employee-list-template>
-  </div>
-</table>
+<div class="main-div">
+  <table class="employee-table-main">
+    <thead>
+      <tr class="header-row">
+        <th></th>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>Department</th>
+        <th>Salary</th>
+        <th>Start Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    @for(emp of employees();track emp.name){
+    <tbody class="employee-list-div">
+      <tr class="employee-row">
+        <td>
+          <img
+            class="employee-image"
+            [src]="emp.image"
+            height="50"
+            width="50"
+            alt=""
+          />
+        </td>
+        <td>{{emp.name}}</td>
+        <td>{{emp.gender}}</td>
+        <td class="department-cell">
+          <div class="department-box">
+            @for(dept of emp.departments; track dept){
+            <div><p>{{dept}}</p></div>
+            }
+          </div>
+        </td>
+        <td>Rs.{{emp.salary}}</td>
+        <td>{{emp.startDate}}</td>
+        <td>
+          <img
+            class="delete-icon"
+            src="https://www.reshot.com/preview-assets/icons/4STZDYFJLV/trash-can-4STZDYFJLV.svg"
+            alt="delete"
+          />
+          <img
+            class="edit-icon"
+            src="https://www.reshot.com/preview-assets/icons/PB6KMXQV49/edit-PB6KMXQV49.svg"
+            alt="edit"
+          />
+        </td>
+      </tr>
+    </tbody>
+    }
+  </table>
 </div>
