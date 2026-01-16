@@ -11,7 +11,17 @@
         <th>Actions</th>
       </tr>
     </thead>
-    @for(emp of employees();track emp.name){
+    @if(loading()){
+      <tr>
+      <td colspan="7">Loading...</td>
+    </tr>
+    }
+    @if (error()) {
+    <tr>
+      <td colspan="7">{{ error() }}</td>
+    </tr>
+  }
+    @for(emp of filteredEmployees();track emp.name){
     <tbody class="employee-list-div">
       <tr class="employee-row">
         <td>
@@ -37,11 +47,13 @@
         <td>
           <img
             class="delete-icon"
+            (click)="deleteEmployee(emp.name)"
             src="https://www.reshot.com/preview-assets/icons/4STZDYFJLV/trash-can-4STZDYFJLV.svg"
             alt="delete"
           />
           <img
             class="edit-icon"
+            (click)="editEmployee(emp)"
             src="https://www.reshot.com/preview-assets/icons/PB6KMXQV49/edit-PB6KMXQV49.svg"
             alt="edit"
           />

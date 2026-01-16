@@ -1,13 +1,6 @@
-import { Component, signal } from '@angular/core';
-
-interface Employee {
-  image: string;
-  name: string;
-  gender: string;
-  departments: string[];
-  salary: number;
-  startDate: string;
-}
+import { Component, computed, inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { IEmployee, Payroll } from '../services/payroll';
 
 @Component({
   selector: 'app-main',
@@ -17,23 +10,28 @@ interface Employee {
   styleUrls: ['./main.scss'],
 })
 export class Main {
-  employees = signal<Employee[]>([
-    {
-      image: 'https://img.freepik.com/free-photo/young-beautiful-girl-posing-black-leather-jacket-park_1153-8104.jpg',
-      name: 'Alexa Kumari',
-      gender: 'Female',
-      departments: ['Sales', 'HR', 'Finance'],
-      salary: 50000,
-      startDate: '1 Nov 2026'
-    },
-    {
-      image: 'https://randomuser.me/api/portraits/men/32.jpg',
-      name: 'Rahul Sharma',
-      gender: 'Male',
-      departments: ['IT', 'HR', 'Finance','Sales'],
-      salary: 65000,
-      startDate: '12 Aug 2025'
-    }
-  ])
+  payroll = inject(Payroll);
+  router = inject(Router);
+  loading = this.payroll.loading;
+  error = this.payroll.error;
 
+  filteredEmployees = computed(() => {
+    const term = this.payroll.searchTerm().toLowerCase();
+    const employees = this.payroll.employees();
+    if (!term) return employees;
+    return employees.filter(emp => emp.name.toLowerCase().includes(term));
+  });
+
+  constructor() {
+    this.payroll.loadEmployee();
+  }
+
+  deleteEmployee(name: string) {
+    this.payroll.deleteEmployee(name);
+  }
+
+  editEmployee(emp: IEmployee) {
+    this.payroll.setEditEmployee(emp);
+    this.router.navigate(['/add-employee']);
+  }
 }

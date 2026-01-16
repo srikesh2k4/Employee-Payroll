@@ -39,10 +39,45 @@
   .right{
     display: flex;
     gap: 0.5rem;
+    align-items: center;
 
     @media screen and (max-width: 480px) {
       width: 100%;
       justify-content: space-between;
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .search-input {
+        height: 2.5rem;
+        padding: 0 1rem;
+        border: 1px solid #ccc;
+        border-radius: 1.5rem;
+        font-size: 1rem;
+        width: 200px;
+        transition: width 0.3s ease;
+
+        &:focus {
+          outline: none;
+          border-color: greenyellow;
+          box-shadow: 0 0 0 2px rgba(173, 255, 47, 0.3);
+        }
+
+        @media screen and (max-width: 768px) {
+          width: 150px;
+          height: 2rem;
+          font-size: 0.9rem;
+        }
+
+        @media screen and (max-width: 480px) {
+          width: 120px;
+          height: 1.8rem;
+          font-size: 0.8rem;
+        }
+      }
     }
 
     .search-button {

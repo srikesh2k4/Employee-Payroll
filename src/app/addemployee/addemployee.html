@@ -1,1 +1,40 @@
-<p>addemployee works!</p>
+
+<div class="Add-Employee-div">
+  <form (submit)="onSubmit($event)" class="employee-form">
+    <h1>{{ isEditMode() ? 'Edit Employee' : 'Add Employee' }}</h1>
+    <label for="name">Name:<input type="text" [value]="name()" (input)="name.set($any($event.target).value)" id="name" name="name" /></label>
+    <label for="image">Image:<input type="url" [value]="image()" (input)="image.set($any($event.target).value)" id="image" name="image" /></label>
+    <label for="gender">Gender:
+      <select [value]="gender()" (change)="gender.set($any($event.target).value)" id="gender" name="gender">
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+    </label>
+    <label id="depatment-label">Departments:
+      <div class="dept-group">
+      <label><input type="checkbox" value="HR" name="dept" [checked]="isDeptChecked('HR')" (change)="toggleDepartment('HR')" /> HR</label>
+      <label><input type="checkbox" value="Sales" name="dept" [checked]="isDeptChecked('Sales')" (change)="toggleDepartment('Sales')" /> Sales</label>
+      <label><input type="checkbox" value="Finance" name="dept" [checked]="isDeptChecked('Finance')" (change)="toggleDepartment('Finance')" /> Finance</label>
+      <label><input type="checkbox" value="Engineer" name="dept" [checked]="isDeptChecked('Engineer')" (change)="toggleDepartment('Engineer')" /> Engineer</label>
+      <label><input type="checkbox" value="Others" name="dept" [checked]="isDeptChecked('Others')" (change)="toggleDepartment('Others')" /> Others</label>
+    </div>
+  </label>
+    <label for="salary">Salary:<input type="number" [value]="salary()" id="salary" name="salary" (input)="salary.set($any($event.target).value)" min="0" max="10000000"/>
+</label>
+    <label for="startDate">Start Date:<input type="date" [value]="startDate()" id="startDate" name="startDate" (input)="startDate.set($any($event.target).value)" />
+</label>
+    <label for="notes">Notes:<input type="text" [value]="notes()" id="notes" name="notes" (input)="notes.set($any($event.target).value)" />
+</label>
+<div class="button-group">
+    <div class="left-div">
+    <button type="button" id="cancel-button" (click)="cancel()">Cancel</button>
+    </div>
+    <div class="right-div">
+    <button type="submit" id="submit-button">{{ isEditMode() ? 'Update' : 'Submit' }}</button>
+    <button type="button" id="reset-button" (click)="reset()">Reset</button>
+    </div>
+</div>
+  </form>
+
+</div>
